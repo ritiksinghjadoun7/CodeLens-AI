@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CodeLens AI 🔍 🧠
 
-## Getting Started
+**CodeLens AI** is a premium, high-performance code analysis engine designed to help developers deconstruct, optimize, and master their code with clarity and precision. Featuring a sleek "Midnight Graphite" aesthetic and powered by Gemini 2.5 Flash-Lite, it provides real-time insights into any code snippet.
 
-First, run the development server:
+![Project Preview](https://via.placeholder.com/1200x600/0D1117/B2FF05?text=CodeLens+AI+-+Intelligent+Analysis)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## ✨ Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **🔍 Smart Explanations:** Get high-level summaries or line-by-line breakdowns of complex logic.
+- **⚡ Dry Run Mode:** Mentally execute code with hypothetical sample data to trace variable changes step-by-step.
+- **🛠️ Refactor & Optimize:** Instantly transform code for better performance or improved readability.
+- **🎯 Segment Focus:** Highlight specific blocks of code to get targeted context-aware explanations.
+- **🛡️ Error Detection:** Identify syntax errors, bottlenecks, and logical flaws before they hit production.
+- **🎨 Premium UI:** Glassmorphism-inspired design with a high-fidelity intelligence terminal and code editor.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Getting Started
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Prerequisites
+- Node.js 18.x or later
+- A Google AI Studio API Key (Get it at [aistudio.google.com](https://aistudio.google.com/))
 
-## Learn More
+### Installation
 
-To learn more about Next.js, take a look at the following resources:
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/ritiksinghjadoun7/CodeLens-AI.git
+   cd CodeLens-AI
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Configure Environment:**
+   Create a `.env.local` file in the root directory and add your API key:
+   ```env
+   GEMINI_API_KEY=your_api_key_here
+   ```
 
-## Deploy on Vercel
+4. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+5. **Open the app:**
+   Navigate to [http://localhost:3000](http://localhost:3000) to start analyzing.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🏗️ Tech Stack
+
+- **Framework:** Next.js 16 (App Router)
+- **AI Engine:** Google Gemini 2.5 Flash-Lite
+- **Styling:** Vanilla CSS (Cyber-minimalist aesthetic)
+- **Animations:** Framer Motion
+- **Icons:** Lucide React
+- **Markdown:** React Markdown with GFM support
+
+## 📝 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
+
+---
+*Developed with ❤️ for the global developer community.*
