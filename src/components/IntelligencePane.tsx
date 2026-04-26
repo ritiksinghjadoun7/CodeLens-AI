@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Message } from '../hooks/useCodeLens';
-import { Loader2, Trash2, RefreshCw, AlertTriangle, ExternalLink } from 'lucide-react';
+import { Loader2, Trash2, RefreshCw, AlertTriangle, ExternalLink, Copy, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -107,7 +107,83 @@ const RateLimitCard = ({ retryAfterSeconds, onRetry }: { retryAfterSeconds?: num
   );
 };
 
-// Custom typewriter effect component
+const MarkdownComponents = {
+  code({ node, inline, className, children, ...props }: any) {
+    const match = /language-(\w+)/.exec(className || '');
+    const [copied, setCopied] = useState(false);
+
+    const handleCopy = () => {
+      navigator.clipboard.writeText(String(children).replace(/\n$/, ''));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    };
+
+    if (!inline && match) {
+      return (
+        <div style={{ position: 'relative', marginTop: '12px', marginBottom: '12px' }}>
+          <div style={{
+            display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+            background: 'rgba(255,255,255,0.05)', padding: '6px 12px',
+            borderTopLeftRadius: '6px', borderTopRightRadius: '6px',
+            borderBottom: '1px solid rgba(255,255,255,0.1)'
+          }}>
+            <span style={{ fontSize: '11px', color: 'var(--text-secondary)', textTransform: 'uppercase' }}>{match[1]}</span>
+            <button
+              onClick={handleCopy}
+              style={{
+                display: 'flex', alignItems: 'center', gap: '4px',
+                background: 'none', border: 'none', color: copied ? '#B2FF05' : 'var(--text-secondary)',
+                fontSize: '11px', cursor: 'pointer', transition: 'color 0.2s'
+              }}
+            >
+              {copied ? <Check size={12} /> : <Copy size={12} />}
+              {copied ? 'Copied!' : 'Copy Code'}
+            </button>
+          </div>
+          <code className={className} {...props} style={{ 
+            display: 'block', padding: '12px', background: 'rgba(0,0,0,0.3)', 
+            borderBottomLeftRadius: '6px', borderBottomRightRadius: '6px',
+            overflowX: 'auto', fontSize: '13px'
+          }}>
+            {children}
+          </code>
+        </div>
+      );
+    }
+    return <code className={className} {...props} style={{ background: 'rgba(255,255,255,0.1)', padding: '2px 4px', borderRadius: '4px', fontSize: '0.9em' }}>{children}</code>;
+  },
+  li({ children, ...props }: any) {
+    const text = React.Children.toArray(children).join('').toLowerCase();
+    let markerColor = 'var(--text-secondary)';
+    let bgColor = 'transparent';
+    let borderColor = 'transparent';
+
+    if (text.includes('critical error') || text.includes('bug') || text.includes('issue')) {
+      markerColor = '#ff6b6b';
+      bgColor = 'rgba(255, 107, 107, 0.1)';
+      borderColor = 'rgba(255, 107, 107, 0.2)';
+    } else if (text.includes('optimization') || text.includes('optimized') || text.includes('suggestion')) {
+      markerColor = '#B2FF05';
+      bgColor = 'rgba(178, 255, 5, 0.1)';
+      borderColor = 'rgba(178, 255, 5, 0.2)';
+    }
+
+    return (
+      <li {...props} style={{ 
+        marginBottom: '8px', 
+        padding: bgColor !== 'transparent' ? '6px 10px' : '0',
+        background: bgColor,
+        border: `1px solid ${borderColor}`,
+        borderRadius: '6px',
+        color: 'var(--text-primary)'
+      }}>
+        <span style={{ color: markerColor, marginRight: '8px' }}>•</span>
+        {children}
+      </li>
+    );
+  }
+};
+
 const TypewriterText = ({ content, speed = 15, onComplete }: { content: string; speed?: number; onComplete?: () => void }) => {
   const [displayedContent, setDisplayedContent] = useState('');
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -130,8 +206,8 @@ const TypewriterText = ({ content, speed = 15, onComplete }: { content: string; 
   }, [currentIndex, content, speed, onComplete]);
 
   return (
-    <div className="markdown-body" style={{ whiteSpace: 'normal' }}>
-      <ReactMarkdown remarkPlugins={[remarkGfm]}>
+    <div className="markdown-body" style={{ whiteSpace: 'normal', width: '100%' }}>
+      <ReactMarkdown remarkPlugins={[remarkGfm]} components={MarkdownComponents}>
         {displayedContent}
       </ReactMarkdown>
     </div>
@@ -184,8 +260,16 @@ export default function IntelligencePane({ messages, isLoading, onClear, onRetry
             height: '8px',
             borderRadius: '50%',
             backgroundColor: 'var(--accent-cyberlime)',
-            boxShadow: 'var(--neon-glow)'
+            boxShadow: 'var(--neon-glow)',
+            animation: 'pulse-dot 2s infinite ease-in-out'
           }}></span>
+          <style>{`
+            @keyframes pulse-dot {
+              0% { opacity: 1; box-shadow: 0 0 10px var(--accent-cyberlime); }
+              50% { opacity: 0.4; box-shadow: 0 0 2px var(--accent-cyberlime); }
+              100% { opacity: 1; box-shadow: 0 0 10px var(--accent-cyberlime); }
+            }
+          `}</style>
           Intelligence Terminal
         </h2>
         {onClear && messages.length > 0 && (
@@ -261,7 +345,7 @@ export default function IntelligencePane({ messages, isLoading, onClear, onRetry
                 ) : (
                   <div className={msg.role === 'assistant' ? 'markdown-body' : ''} style={{ whiteSpace: msg.role === 'user' ? 'pre-wrap' : 'normal' }}>
                     {msg.role === 'assistant' ? (
-                      <ReactMarkdown remarkPlugins={[remarkGfm]}>{msg.content}</ReactMarkdown>
+                      <ReactMarkdown remarkPlugins={[remarkGfm]} components={MarkdownComponents}>{msg.content}</ReactMarkdown>
                     ) : (
                       msg.content
                     )}
