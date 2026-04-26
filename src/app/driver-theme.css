@@ -1,0 +1,62 @@
+.driver-popover {
+  background-color: rgba(16, 21, 30, 0.95) !important;
+  backdrop-filter: blur(10px) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid rgba(178, 255, 5, 0.3) !important;
+  box-shadow: 0 0 40px rgba(178, 255, 5, 0.1), 0 24px 64px rgba(0,0,0,0.6) !important;
+  border-radius: 12px !important;
+  font-family: var(--font-inter), sans-serif !important;
+}
+
+.driver-popover-title {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+  margin-bottom: 8px !important;
+}
+
+.driver-popover-description {
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  color: var(--text-secondary) !important;
+}
+
+.driver-popover-footer button {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  text-shadow: none !important;
+  border-radius: 6px !important;
+  padding: 6px 12px !important;
+  font-weight: 500 !important;
+  transition: all 0.2s ease !important;
+}
+
+.driver-popover-footer button:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.driver-popover-footer .driver-popover-next-btn {
+  background-color: var(--accent-cyberlime) !important;
+  color: #0D1117 !important;
+  border: none !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 16px rgba(178, 255, 5, 0.3) !important;
+}
+
+.driver-popover-footer .driver-popover-next-btn:hover {
+  background-color: #ccff33 !important;
+}
+
+.driver-popover-close-btn {
+  color: var(--text-secondary) !important;
+}
+
+.driver-popover-close-btn:hover {
+  color: var(--text-primary) !important;
+}
+
+.driver-popover-progress-text {
+  color: var(--text-secondary) !important;
+  font-size: 12px !important;
+}

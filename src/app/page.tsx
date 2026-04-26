@@ -85,6 +85,7 @@ export default function Home() {
               <HelpCircle size={15} />
             </button>
             <button
+              id="tour-dry-run"
               onClick={handleDryRun}
               disabled={isLoading}
               style={{
@@ -122,7 +123,7 @@ export default function Home() {
           </div>
         </div>
 
-        <div style={{ flex: 1, position: 'relative', minHeight: 0 }}>
+        <div id="tour-editor" style={{ flex: 1, position: 'relative', minHeight: 0 }}>
           <CodeEditorPane
             code={code}
             onChange={(val) => setCode(val || '')}
@@ -131,7 +132,9 @@ export default function Home() {
           />
         </div>
 
-        <ActionMenu onAction={(action) => handleAnalyze(action)} isLoading={isLoading} />
+        <div id="tour-actions">
+          <ActionMenu onAction={(action) => handleAnalyze(action)} isLoading={isLoading} />
+        </div>
       </section>
 
       {/* Right Pane - Intelligence Terminal */}
@@ -152,7 +155,7 @@ export default function Home() {
           pointerEvents: 'none'
         }}></div>
 
-        <div style={{ flex: 1, position: 'relative', zIndex: 1, minHeight: 0 }}>
+        <div id="tour-intelligence" style={{ flex: 1, position: 'relative', zIndex: 1, minHeight: 0 }}>
           <IntelligencePane messages={messages} isLoading={isLoading} onClear={clearMessages} onRetry={retryAnalyze} />
         </div>
       </section>
